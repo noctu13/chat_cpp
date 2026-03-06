@@ -5,10 +5,13 @@
  
 #include <winsock2.h>
 #include <iostream>
+#include <string>
+#include <vector>
  
  
 SOCKET Connections[100];                                //  массив для хранения подключений
 int Counter = 0;                                        //  индекс подключений
+
  
 enum Packet {
     P_ChatMessageAll,
@@ -84,6 +87,10 @@ int main(int argc, char* argv[]) {
         }
         else {
             std::cout << "Client Connected!" << std::endl;
+            int login_size;
+            recv(newConnection, (char*)&login_size, sizeof(int), NULL); 
+            recv(newConnection, login, login_size, NULL);
+
             std::string msg = "###SERVER MASSAGE###: You connected to server!";
             int msg_size = msg.size();                                      // переменная для хранения размера строки
             Packet msgtype = P_ChatMessageAll;

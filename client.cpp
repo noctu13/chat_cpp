@@ -54,6 +54,7 @@ int main(int argc, char* argv[]) {
     std::string login, password;
     std::cout << "Enter you Login:" << std::endl;
     std::cin >> login;
+    int login_size = login.size();
     std::cout << "Enter you Password:" << std::endl;
     std::cin >> password;
     UserOne.UserRegistration(login,password);
@@ -78,6 +79,9 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     std::cout << "Connected to server!" << std::endl;
+
+    send(Connection, (char*)&login_size, sizeof(int), NULL);
+    send(Connection, login.c_str(), login_size, NULL);
  
     CreateThread(NULL, NULL, (LPTHREAD_START_ROUTINE)ClientHandler, NULL, NULL, NULL);
  
