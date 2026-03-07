@@ -11,7 +11,7 @@
  
 SOCKET Connections[100];                                //  массив для хранения подключений
 int Counter = 0;                                        //  индекс подключений
-
+vector <string> loginvec;
  
 enum Packet {
     P_ChatMessageAll,
@@ -88,8 +88,11 @@ int main(int argc, char* argv[]) {
         else {
             std::cout << "Client Connected!" << std::endl;
             int login_size;
+            string login;
+            
             recv(newConnection, (char*)&login_size, sizeof(int), NULL); 
             recv(newConnection, login, login_size, NULL);
+            loginvec.push_back();
 
             std::string msg = "###SERVER MASSAGE###: You connected to server!";
             int msg_size = msg.size();                                      // переменная для хранения размера строки
